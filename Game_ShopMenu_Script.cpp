@@ -76,7 +76,7 @@ int main()
         }
          
         
-        else if (choice > 4)
+        else if (choice < 1 || choice > 4)
         {
             cin >> again;
         }
