@@ -8,4 +8,17 @@ These 4 options are:
 3. To buy a potion for the price of 10 gold
 4. To exit the shop.
 
-As the user, you must 
+As the user, you must enter the integer values 1-3 to purchase an item or 4 to exit. If you enter a value lower than 1 or greater than 4, an "Invalid Input" message will occur and the program will ask if you want to retry the number input. If you select no, the program will end. If you select yes, the program will restate options 1 through 4.
+
+When the user clicks options 1 through 3, they will get a confirmation message stating the item has been purchased, and the program will display the amount of gold currently remaining in the user's balance following the transaction.
+
+After that message, the script will ask if the user wants to buy more and if the user says No, the program will end. If the user says yes, the program will continue, reiterating the shop menu items. This loop repeats until the use says no to trying again, buying more items, or decides to exit the shop.
+
+If the user attempt to purchase a product without enough gold currency, the transaction will not go through, and the program will inform the user of insufficient funds.
+
+The program uses the void function getPurchaseMenu() to display the menu shop.
+The switch statements are used to calculate and process a selection that is made within 1 to 4. The default statement is provides an invalid output.
+The do-while loops are employed to allow the program to repeat as many times as necessary.
+Condtion statements are used to check if the usre has enough gold to complete the transaction.
+Input and output (cin and cout) statements are used to communicate with the user and allow the user to respond back.
+Variables and constants are used to store the selections, prices of items, gold amount, and yes/no choices.
