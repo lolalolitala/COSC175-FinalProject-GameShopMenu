@@ -17,8 +17,36 @@ After that message, the script will ask if the user wants to buy more and if the
 If the user attempt to purchase a product without enough gold currency, the transaction will not go through, and the program will inform the user of insufficient funds.
 
 The program uses the void function getPurchaseMenu() to display the menu shop.
+Why it matters: It separates the menu display from the main program and makes the code more organized.
+
 The switch statements are used to calculate and process a selection that is made within 1 to 4. The default statement is provides an invalid output.
+Why it matters: It allows the program to make decisions based on user input and available gold.
+
 The do-while loops are employed to allow the program to repeat as many times as necessary.
+Why it matters: It prevents the program from ending after a single purchase.
+
 Condtion statements are used to check if the usre has enough gold to complete the transaction.
 Input and output (cin and cout) statements are used to communicate with the user and allow the user to respond back.
 Variables and constants are used to store the selections, prices of items, gold amount, and yes/no choices.
+
+Main Features
+
+Interactive Shop Menu: Displays three purchasable items and their prices.
+
+Gold Balance System: Starts the player with 100 gold and updates the balance after purchases.
+
+Purchase Validation: Prevents transactions when the player does not have enough gold.
+
+Repeat Shopping: Allows multiple purchases during one session.
+
+Exit Option: Allows the player to leave the shop at any time.
+
+Requirements:
+A C++ compiler
+The Game_ShopMenu_Script.cpp source file.
+
+Limitations:
+The user's starting gold balance is fixed at 100.
+The program does not save purchases or gold balances after it closes.
+The shop only has three purchasable items.
+The program is not connected to an external game inventory.
