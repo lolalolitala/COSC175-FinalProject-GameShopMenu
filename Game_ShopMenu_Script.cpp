@@ -16,7 +16,7 @@ void getPurchaseMenu(int money)
 int main()
 {
     //Declare Variables
-    int gold = 100;
+    int gold = 0;
     int choice = 0;
     const int SWORD = 15;
     const int SHIELD = 25;
@@ -27,7 +27,9 @@ int main()
     
     //Welcome the User
     cout << "--- Welcome to the Adventurer's Shop! ---\n" << endl;
-    
+
+    cout << "How much gold do you have? ";
+    cin >> gold;
     //Do-While loop. Only stops when user chooses to exit the shop
     do
     {
