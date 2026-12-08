@@ -1,0 +1,38 @@
+Test 1: Sword Purchase
+
+Input: Select 1 (Sword).
+Expected Result: Sword is purchased, and 15 gold is deducted from the player's balance.
+Expected Balance: 85 Gold.
+Actual Result: [Sword is purchased, 85 Gold remain]
+
+Test 2: Shield Purchase
+
+Input: Select 2 (Shield).
+Expected Result: Shield is purchased, and 25 gold is deducted from the player's balance.
+Expected Balance: 75 Gold.
+Actual Result: [Shield is Purchased, 75 Gold remain]
+
+Test 3: Potion Purchase
+
+Input: Select 3 (Potion).
+Expected Result: Potion is purchased, and 10 gold is deducted from the player's balance.
+Expected Balance: 90 Gold.
+Actual Result: [Potion is Purchasesd, 90 gold remain]
+
+Test 4: Invalid Menu Selection
+
+Input: Enter an invalid menu selection (5).
+Expected Result: An invalid selection message is displayed, and the player is prompted again.
+Actual Result: [Invalid Message, Yes/No to try again]
+
+Test 5: Insufficient Gold
+
+Input: Attempt to purchase an item without having enough gold.
+Expected Result: The purchase is rejected, and the player's gold balance remains unchanged.
+Actual Result: [Purchase is rejected, players balance remains the same, prompted to buy another item]
+
+Test 6: Exit Shop
+
+Input: Select 4 (Exit).
+Expected Result: The shop closes, and a goodbye message is displayed.
+Actual Result: [The shop closes and a goodbye message is displayed]
