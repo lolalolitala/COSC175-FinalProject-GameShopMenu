@@ -16,18 +16,22 @@ After that message, the script will ask if the user wants to buy more and if the
 
 If the user attempt to purchase a product without enough gold currency, the transaction will not go through, and the program will inform the user of insufficient funds.
 
-The program uses the void function getPurchaseMenu() to display the menu shop.
+1. Functions
+The getPurchaseMenu(int money) function displays the shop menu and the player's current gold balance.
+Using a function separates the menu display from the main program.
 Why it matters: It separates the menu display from the main program and makes the code more organized.
 
-The switch statements are used to calculate and process a selection that is made within 1 to 4. The default statement is provides an invalid output.
+3. Selection Structures
+A switch statement processes the player's selection and determines which item they want to purchase.
+if, else if, and default statements handle purchase conditions, insufficient funds, and invalid selections.
 Why it matters: It allows the program to make decisions based on user input and available gold.
 
-The do-while loops are employed to allow the program to repeat as many times as necessary.
+3. Repetition Structures
+A do-while loop allows the player to revisit the shop menu and make multiple purchases.
+The loop continues until the player chooses to exit or declines to continue shopping.
 Why it matters: It prevents the program from ending after a single purchase.
 
-Condtion statements are used to check if the usre has enough gold to complete the transaction.
-Input and output (cin and cout) statements are used to communicate with the user and allow the user to respond back.
-Variables and constants are used to store the selections, prices of items, gold amount, and yes/no choices.
+These three concepts work together to create an interactive shopping experience.
 
 Main Features
 
