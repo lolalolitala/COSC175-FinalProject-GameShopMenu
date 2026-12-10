@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Adventure's Guild Shop — an interactive web showcase for a COSC 175 C++ final project.">
+  <title>Adventure's Guild | Shop Menu</title>
+  <style>
+    :root {
+      --paper: #f7f4ed;
+      --paper-deep: #eee8dc;
+      --ink: #26354a;
+      --muted: #6d7886;
+      --blue: #6e9fc0;
+      --blue-deep: #416d91;
+      --gold: #c99d51;
+      --line: rgba(38, 53, 74, .16);
+      --white: #fffefa;
+      --shadow: 0 18px 50px rgba(39, 53, 72, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif; line-height: 1.6;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; background: rgba(247,244,237,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .brand { font-family: Arial, sans-serif; font-size: .78rem; letter-spacing: .19em; font-weight: 700; }
+    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; font:  .82rem Arial, sans-serif; }
+    .navlinks a { text-decoration: none; color: var(--muted); }
+    .navlinks a:hover { color: var(--blue-deep); }
+    .wrap { max-width: 1120px; margin: auto; padding: 0 24px; }
+    .hero {
+      min-height: 560px; display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; gap: 48px; padding-top: 68px; padding-bottom: 72px;
+    }
+    .eyebrow { font: 700 .72rem Arial, sans-serif; letter-spacing: .22em; color: var(--blue-deep); text-transform: uppercase; }
+    h1 { font-size: clamp(3rem, 7vw, 5.8rem); line-height: .98; margin: 18px 0 22px; font-weight: 500; letter-spacing: -.045em; }
+    h1 span { color: var(--blue-deep); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 540px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px;
+      border: 1px solid var(--blue-deep); background: var(--blue-deep); color: white;
+      text-decoration: none; border-radius: 3px; cursor: pointer; font: 700 .78rem Arial, sans-serif;
+      letter-spacing: .07em; transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--ink); }
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .hero-art {
+      min-height: 390px; position: relative; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 44%, #fffefa 0 19%, #e7edf0 20% 21%, transparent 22%),
+                  radial-gradient(circle at 50% 44%, rgba(110,159,192,.25), transparent 58%);
+      border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after {
+      content: ""; position: absolute; border: 1px solid rgba(65,109,145,.28); border-radius: 50%;
+      width: 290px; height: 290px;
+    }
+    .hero-art:after { width: 350px; height: 350px; border-style: dashed; transform: rotate(25deg); }
+    .crest { z-index: 1; width: 190px; height: 190px; border: 2px solid var(--blue);
+      border-radius: 50%; display: grid; place-items: center; text-align: center;
+      box-shadow: 0 0 0 10px rgba(110,159,192,.10), 0 0 45px rgba(110,159,192,.25);
+      background: rgba(255,254,250,.82); }
+    .crest strong { font: 700 .85rem Arial, sans-serif; letter-spacing: .18em; display: block; }
+    .crest small { color: var(--blue-deep); letter-spacing: .2em; font: .58rem Arial, sans-serif; }
+    .spark { position: absolute; color: var(--gold); font-size: 1.5rem; }
+    .spark.one { top: 18%; left: 22%; } .spark.two { bottom: 18%; right: 20%; }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 500; line-height: 1.1; margin: 8px 0; }
+    .section-head p { max-width: 470px; color: var(--muted); margin: 0; }
+    .shop-layout { display: grid; grid-template-columns: 1fr 300px; gap: 22px; align-items: start; }
+    .shop-panel, .balance-panel, .info-card {
+      background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .panel-top { padding: 20px 24px; background: var(--paper-deep); border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .panel-top strong { font: 700 .75rem Arial, sans-serif; letter-spacing: .15em; }
+    .status { color: var(--blue-deep); font: 700 .65rem Arial, sans-serif; letter-spacing: .12em; }
+    .items { padding: 8px 24px; }
+    .item { display: grid; grid-template-columns: 58px 1fr auto; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .item-icon { width: 56px; height: 56px; display: grid; place-items: center; background: #edf2f4; border: 1px solid var(--line); font-size: 1.65rem; }
+    .item h3 { margin: 0 0 3px; font-size: 1.15rem; font-weight: 500; }
+    .item p { margin: 0; color: var(--muted); font: .78rem Arial, sans-serif; }
+    .price { color: #9b742e; font: 700 .8rem Arial, sans-serif; margin-bottom: 8px; text-align: right; }
+    .buy { padding: 8px 13px; border: 1px solid var(--blue-deep); background: transparent; color: var(--blue-deep);
+      cursor: pointer; font: 700 .68rem Arial, sans-serif; letter-spacing: .08em; }
+    .buy:hover { background: var(--blue-deep); color: white; }
+    .balance-panel { padding: 24px; position: sticky; top: 82px; }
+    .balance-label { color: var(--muted); font: 700 .68rem Arial, sans-serif; letter-spacing: .16em; }
+    .balance { font-size: 3rem; line-height: 1.1; margin: 9px 0 18px; }
+    .balance span { color: #a67e36; font-size: 1.25rem; }
+    .rule { height: 1px; background: var(--line); margin: 18px 0; }
+    .message { min-height: 54px; color: var(--muted); font: .83rem Arial, sans-serif; }
+    .message.good { color: #367354; } .message.bad { color: #a34e45; }
+    .reset { width: 100%; margin-top: 12px; }
+    .notice { margin-top: 15px; color: var(--muted); font: .7rem Arial, sans-serif; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .info-card { padding: 24px; box-shadow: none; }
+    .number { color: var(--blue); font: 700 .72rem Arial, sans-serif; letter-spacing: .14em; }
+    .info-card h3 { font-size: 1.25rem; font-weight: 500; margin: 12px 0 8px; }
+    .info-card p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .process { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 26px; }
+    .step { padding: 20px; border: 1px solid var(--line); background: rgba(255,254,250,.55); }
+    .step b { display: block; color: var(--blue-deep); margin-bottom: 5px; }
+    .tests { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .test { border: 1px solid var(--line); padding: 16px 18px; background: rgba(255,254,250,.6); }
+    .test strong { display: block; margin-bottom: 4px; }
+    .test span { color: var(--muted); font: .82rem Arial, sans-serif; }
+    .footer { padding: 30px 24px; border-top: 1px solid var(--line); color: var(--muted); font: .72rem Arial, sans-serif; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer a { color: var(--blue-deep); }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
+      .hero-art { min-height: 280px; }
+      .shop-layout { grid-template-columns: 1fr; }
+      .balance-panel { position: static; }
+      .cards, .process { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 12px; }
+    }
+    @media (max-width: 450px) {
+      .wrap { padding: 0 17px; }
+      .item { grid-template-columns: 48px 1fr; }
+      .item-icon { width: 46px; height: 46px; }
+      .item-action { grid-column: 2; display: flex; justify-content: space-between; align-items: center; }
+      .price { margin: 0; }
+      .navlinks { gap: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">ADVENTURE'S GUILD</div>
+      <div class="navlinks">
+        <a href="#shop">Shop</a><a href="#about">About</a><a href="#concepts">Course Topics</a><a href="#testing">Testing</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">A COSC 175 Final Project</div>
+        <h1>Welcome to the<br><span>Adventurer's</span><br>Shop.</h1>
+        <p>A small fantasy-inspired shop experience based on a C++ console program. Browse useful items, spend your gold, and see how programming concepts bring the shop to life.</p>
+        <div class="actions">
+          <a class="btn" href="#shop">ENTER THE SHOP</a>
+          <a class="btn secondary" href="https://github.com/lolalolitala/COSC175-FinalProject-GameShopMenu" target="_blank" rel="noopener">VIEW C++ PROJECT ↗</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative Adventurer's Guild emblem">
+        <span class="spark one">✧</span><span class="spark two">✦</span>
+        <div class="crest"><div><strong>ADVENTURER'S<br>GUILD</strong><br><small>EST. FOR THE JOURNEY</small></div></div>
+      </div>
+    </div>
+
+    <section id="shop">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The Guild Counter</div><h2>Choose your supplies.</h2></div>
+          <p>Use the buttons to try the shop. Each purchase subtracts the item's cost from your starting balance of 100 gold.</p>
+        </div>
+        <div class="shop-layout">
+          <div class="shop-panel">
+            <div class="panel-top"><strong>AVAILABLE GOODS</strong><span class="status">✧ OPEN FOR ADVENTURERS</span></div>
+            <div class="items">
+              <article class="item">
+                <div class="item-icon" aria-hidden="true">⚔</div>
+                <div><h3>Traveler's Sword</h3><p>A reliable blade for the road ahead.</p></div>
+                <div class="item-action"><div class="price">15 GOLD</div><button class="buy" data-item="Sword" data-price="15">PURCHASE</button></div>
+              </article>
+              <article class="item">
+                <div class="item-icon" aria-hidden="true">🛡</div>
+                <div><h3>Guardian Shield</h3><p>Extra protection for dangerous journeys.</p></div>
+                <div class="item-action"><div class="price">25 GOLD</div><button class="buy" data-item="Shield" data-price="25">PURCHASE</button></div>
+              </article>
+              <article class="item">
+                <div class="item-icon" aria-hidden="true">⚗</div>
+                <div><h3>Healing Potion</h3><p>A little help when the adventure gets tough.</p></div>
+                <div class="item-action"><div class="price">10 GOLD</div><button class="buy" data-item="Potion" data-price="10">PURCHASE</button></div>
+              </article>
+            </div>
+          </div>
+          <aside class="balance-panel">
+            <div class="balance-label">YOUR GOLD BALANCE</div>
+            <div class="balance"><span>✧</span> <strong id="gold">100</strong></div>
+            <div class="balance-label">GOLD AVAILABLE</div>
+            <div class="rule"></div>
+            <div class="balance-label">GUILD MESSAGE</div>
+            <p class="message" id="message" aria-live="polite">Welcome, adventurer. What would you like to purchase?</p>
+            <button class="btn secondary reset" id="reset">RESET SHOP</button>
+            <p class="notice">This is a browser-based demonstration of the shop logic. The original graded project is the C++ program linked above.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Project Overview</div><h2>A shop built with C++ basics.</h2></div>
+          <p>The project recreates a simple in-game purchasing experience through a console-based interface, using a fixed starting balance and three purchasable items.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card"><div class="number">01 / PURCHASE</div><h3>Choose an item</h3><p>The player selects a sword, shield, or potion from the available shop options.</p></article>
+          <article class="info-card"><div class="number">02 / BALANCE</div><h3>Spend gold</h3><p>The program tracks the player's gold and deducts the item's price after a successful purchase.</p></article>
+          <article class="info-card"><div class="number">03 / REPEAT</div><h3>Keep shopping</h3><p>The player can return to the menu to make another purchase or leave the shop.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">COSC 175</div><h2>Course concepts in action.</h2></div>
+          <p>Three selected course topics work together to make the shop interactive and organized.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card"><div class="number">TOPIC 01</div><h3>Functions &amp; Decomposition</h3><p><code>getPurchaseMenu(int money)</code> displays the shop options and receives the player's current gold balance.</p></article>
+          <article class="info-card"><div class="number">TOPIC 02</div><h3>Decisions &amp; Input</h3><p>A <code>switch</code> statement processes the menu choice, while conditional statements check purchase conditions and handle invalid numeric selections.</p></article>
+          <article class="info-card"><div class="number">TOPIC 03</div><h3>Repetition Structures</h3><p>A <code>do-while</code> loop lets the player revisit the shop and continue shopping until they choose to stop.</p></article>
+        </div>
+        <div class="process" aria-label="How the course concepts connect">
+          <div class="step"><b>1. Function</b>Display the shop menu.</div>
+          <div class="step"><b>2. Decisions</b>Process the selected item and check the gold balance.</div>
+          <div class="step"><b>3. Repetition</b>Return to the menu for another shopping round.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testing">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Quality Check</div><h2>Testing the shop.</h2></div>
+          <p>These are the key scenarios to verify in the original C++ program. Record actual results after running each test.</p>
+        </div>
+        <div class="tests">
+          <div class="test"><strong>01 — Sword purchase</strong><span>Select 1. Expected balance: 85 gold.</span></div>
+          <div class="test"><strong>02 — Shield purchase</strong><span>Select 2. Expected balance: 75 gold.</span></div>
+          <div class="test"><strong>03 — Potion purchase</strong><span>Select 3. Expected balance: 90 gold.</span></div>
+          <div class="test"><strong>04 — Invalid selection</strong><span>Enter a number outside 1–4. Check the retry prompt.</span></div>
+          <div class="test"><strong>05 — Insufficient funds</strong><span>Spend enough gold, then try to buy an item you cannot afford.</span></div>
+          <div class="test"><strong>06 — Exit shop</strong><span>Select 4. Confirm that the program exits.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ADVENTURE'S GUILD SHOP MENU · COSC 175 FINAL PROJECT</span>
+      <span><a href="https://github.com/lolalolitala/COSC175-FinalProject-GameShopMenu" target="_blank" rel="noopener">Explore the source code on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+  <script>
+    let gold = 100;
+    const goldDisplay = document.getElementById('gold');
+    const message = document.getElementById('message');
+
+    function updateMessage(text, type = '') {
+      message.textContent = text;
+      message.className = 'message' + (type ? ' ' + type : '');
+    }
+
+    document.querySelectorAll('.buy').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.dataset.item;
+        const price = Number(button.dataset.price);
+
+        if (gold >= price) {
+          gold -= price;
+          goldDisplay.textContent = gold;
+          updateMessage(`Purchase successful! You bought the ${item}. You have ${gold} gold remaining.`, 'good');
+        } else {
+          updateMessage(`Not enough gold to purchase the ${item}. Your balance remains ${gold} gold.`, 'bad');
+        }
+      });
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      gold = 100;
+      goldDisplay.textContent = gold;
+      updateMessage('Your balance has been restored to 100 gold. Welcome back, adventurer!');
+    });
+  </script>
+</body>
+</html>
